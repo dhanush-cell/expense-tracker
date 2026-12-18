@@ -105,7 +105,9 @@ The React production build passed on GitHub Actions (Ubuntu). It could not be ru
 
 ## Screenshots and demo
 
-The Playwright browser smoke test writes `screenshots/expense-tracker-dashboard.png` at the repository root. It uses mocked API responses with representative expense data; it does not connect to MongoDB. GitHub Actions also uploads the image as a workflow artifact.
+The dashboard screenshot was captured by the passing Playwright smoke test in GitHub Actions. It uses mocked API responses with representative expense data; it does not connect to MongoDB.
+
+![Expense Tracker dashboard showing the expense form, filters, summary, and sample expenses](screenshots/expense-tracker-dashboard.png)
 
 ## Known limitations
 
