@@ -69,7 +69,7 @@ test('renders the expense dashboard and saves a screenshot', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Add expense' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Summary' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Expenses' })).toBeVisible();
-  await expect(page.getByText('Weekly groceries', { exact: true })).toBeVisible();
+  await expect(page.getByRole('cell', { name: /Weekly groceries/ })).toBeVisible();
   await expect(page.getByText('INR 5,450', { exact: false })).toBeVisible();
 
   fs.mkdirSync(path.dirname(screenshotPath), { recursive: true });
