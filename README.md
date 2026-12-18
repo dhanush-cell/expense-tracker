@@ -1,5 +1,7 @@
 # Expense Tracker (MERN)
 
+[![CI](https://github.com/dhanush-cell/expense-tracker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dhanush-cell/expense-tracker/actions/workflows/ci.yml)
+
 A full-stack expense tracker built with MongoDB, Express.js, React.js, and Node.js. Add expenses, filter them by category and date, and review spending totals by category.
 
 Built for the Frigga Cloud Software Developer Intern assessment.
@@ -89,9 +91,9 @@ cd server
 npm test
 ```
 
-The API suite passed locally: 1 Jest suite, 13 tests. The first test run may download a MongoDB binary for the in-memory test database.
+The API suite passed locally: 1 Jest suite, 13 tests. The GitHub Actions workflow also passed on the initial push, including API tests and the Vite production build. The first test run may download a MongoDB binary for the in-memory test database.
 
-The React production build is configured in GitHub Actions. It could not be verified on this Windows machine because Windows Application Control blocked loading Rollup's native module. No Windows security setting was changed to bypass that restriction.
+The React production build passed on GitHub Actions (Ubuntu). It could not be run on this Windows machine because Windows Application Control blocked loading Rollup's native module. No Windows security setting was changed to bypass that restriction.
 
 ## Screenshots and demo
 
@@ -112,6 +114,6 @@ I used the Code0 VS Code extension for three development reviews. Code0 initiall
 |---|---|---|---|---|
 | 1 | Read-only review of expense creation | Traced `ExpenseForm.jsx` through `api.js`, Express routes and controller, the Mongoose model, and API tests. It pointed out missing validation test cases and a potential safeguard to review for Mongoose update validation. | Checked the referenced files and ran the API suite: all 13 tests passed after I corrected invalid test fixture titles. This does not claim to resolve Code0's review notes. | No production code changes were made from this review. The findings identify follow-up work; they do not establish that the noted risks are bugs. |
 | 2 | Setup documentation cross-check | Compared the README instructions with package scripts and the server environment template; it found no concrete mismatch. | Checked the scripts and `.env.example`; optional `PORT` and `CLIENT_ORIGIN` values use the documented defaults. | No changes were needed from this review. |
-| 3 | CI workflow review | Reviewed the workflow against both package manifests and lockfiles. It suggested making each command's working directory explicit and raised a concern about the API test target. | Made working directories explicit and ran the server suite from `server/` (13/13 passed). The local client build remains blocked by Windows Application Control. | CI installs both lockfiles, runs the available server test script, and builds the React client. There is no client test script, so CI does not claim to run frontend tests. The workflow has not yet run on GitHub. |
+| 3 | CI workflow review | Reviewed the workflow against both package manifests and lockfiles. It suggested making each command's working directory explicit and raised a concern about the API test target. | Made working directories explicit and ran the server suite from `server/` (13/13 passed). The local client build remains blocked by Windows Application Control; the GitHub Actions build passed. | CI installs both lockfiles, runs the available server test script, and builds the React client. There is no client test script, so CI does not claim to run frontend tests. The first GitHub Actions run passed. |
 
 Code0 suggestions were treated as review input and checked against the files and commands before use.
