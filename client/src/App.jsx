@@ -58,7 +58,7 @@ export default function App() {
 
   return (
     <main className="container">
-      <h1>💸 Expense Tracker</h1>
+      <h1>Expense Tracker</h1>
       {error && <div className="banner">{error}</div>}
       <div className="layout">
         <aside>

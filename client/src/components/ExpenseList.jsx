@@ -1,7 +1,7 @@
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
 export default function ExpenseList({ expenses, loading, meta, onPage, onEdit, onDelete }) {
-  if (loading) return <div className="card">Loading…</div>;
+  if (loading) return <div className="card">Loading...</div>;
   if (!expenses.length) return <div className="card empty">No expenses found.</div>;
   return (
     <div className="card">
@@ -14,7 +14,7 @@ export default function ExpenseList({ expenses, loading, meta, onPage, onEdit, o
               <td>{fmtDate(e.date)}</td>
               <td>{e.title}{e.note && <div className="note">{e.note}</div>}</td>
               <td><span className="tag">{e.category}</span></td>
-              <td className="num">₹{e.amount.toLocaleString('en-IN')}</td>
+              <td className="num">INR {e.amount.toLocaleString('en-IN')}</td>
               <td className="actions">
                 <button className="link" onClick={() => onEdit(e)}>Edit</button>
                 <button className="link danger" onClick={() => onDelete(e)}>Delete</button>

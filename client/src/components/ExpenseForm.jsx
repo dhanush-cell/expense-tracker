@@ -49,7 +49,7 @@ export default function ExpenseForm({ categories, editing, onSubmit, onCancel })
       <h2>{editing ? 'Edit expense' : 'Add expense'}</h2>
       <label>Title<input name="title" value={form.title} onChange={change} maxLength={100} placeholder="e.g. Groceries" /></label>
       <div className="row">
-        <label>Amount (₹)<input name="amount" type="number" step="0.01" min="0" value={form.amount} onChange={change} /></label>
+        <label>Amount (INR)<input name="amount" type="number" step="0.01" min="0" value={form.amount} onChange={change} /></label>
         <label>Date<input name="date" type="date" value={form.date} onChange={change} /></label>
       </div>
       <label>Category
@@ -60,7 +60,7 @@ export default function ExpenseForm({ categories, editing, onSubmit, onCancel })
       <label>Note<textarea name="note" rows="2" value={form.note} onChange={change} maxLength={300} /></label>
       {errors.length > 0 && <ul className="errors">{errors.map((m) => <li key={m}>{m}</li>)}</ul>}
       <div className="row">
-        <button type="submit" disabled={saving}>{saving ? 'Saving…' : editing ? 'Update' : 'Add'}</button>
+        <button type="submit" disabled={saving}>{saving ? 'Saving...' : editing ? 'Update' : 'Add'}</button>
         {editing && <button type="button" className="secondary" onClick={onCancel}>Cancel</button>}
       </div>
     </form>

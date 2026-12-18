@@ -3,3 +3,5 @@ node_modules/
 dist/
 coverage/
 .mongodb-binaries/
+client/test-results/
+client/playwright-report/

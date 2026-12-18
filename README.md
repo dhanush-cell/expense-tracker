@@ -13,7 +13,7 @@ Built for the Frigga Cloud Software Developer Intern assessment.
 - View total spending and spend by category, calculated with a MongoDB aggregation
 - Validate input in the client and server, with server-side field whitelisting
 - Handle validation errors, malformed IDs and JSON, missing routes, and unexpected errors
-- Run automated API tests with Jest, Supertest, and an in-memory MongoDB server
+- Run API tests with Jest, Supertest, and an in-memory MongoDB server; use Playwright to render the dashboard in Chromium
 
 ## Technologies
 
@@ -22,7 +22,7 @@ Built for the Frigga Cloud Software Developer Intern assessment.
 | Database | MongoDB, Mongoose |
 | Backend | Node.js, Express, Helmet, CORS, Morgan |
 | Frontend | React 18, Vite |
-| Testing | Jest, Supertest, mongodb-memory-server |
+| Testing | Jest, Supertest, mongodb-memory-server, Playwright |
 | CI | GitHub Actions |
 
 ## Architecture
@@ -65,7 +65,7 @@ Errors use a consistent shape, for example `{ "error": { "message": "Validation 
 
 ## Setup and run
 
-Prerequisites: Node.js 18 or later and either a local MongoDB instance or a MongoDB Atlas connection URI.
+Prerequisites: Node.js 20.19+ (or 22.12+) and either a local MongoDB instance or a MongoDB Atlas connection URI.
 
 ```bash
 git clone https://github.com/dhanush-cell/expense-tracker.git
@@ -91,19 +91,27 @@ cd server
 npm test
 ```
 
-The API suite passed locally: 1 Jest suite, 13 tests. The GitHub Actions workflow also passed on the initial push, including API tests and the Vite production build. The first test run may download a MongoDB binary for the in-memory test database.
+The API suite passed locally: 1 Jest suite, 13 tests. GitHub Actions runs that suite, builds the React client, then renders the dashboard in Chromium and captures a screenshot using representative fixture data. The first test run may download a MongoDB binary for the in-memory test database.
+
+To run the browser smoke test locally after installing the client dependencies:
+
+```bash
+cd client
+npx playwright install chromium
+npm run test:e2e
+```
 
 The React production build passed on GitHub Actions (Ubuntu). It could not be run on this Windows machine because Windows Application Control blocked loading Rollup's native module. No Windows security setting was changed to bypass that restriction.
 
 ## Screenshots and demo
 
-Screenshots and a hosted demo are not included yet. Browser rendering has not been verified locally.
+The Playwright browser smoke test writes `screenshots/expense-tracker-dashboard.png` at the repository root. It uses mocked API responses with representative expense data; it does not connect to MongoDB. GitHub Actions also uploads the image as a workflow artifact.
 
 ## Known limitations
 
 - No user authentication; all expenses are stored in one shared collection.
 - Single currency (INR); no recurring expenses or CSV export.
-- No automated frontend tests.
+- The browser smoke test uses mocked API responses; the UI has not been tested end-to-end against a live MongoDB-backed server.
 - Pagination is offset-based, which suits this project's scale but not very large collections.
 
 ## AI development experience (Code0)
@@ -114,6 +122,6 @@ I used the Code0 VS Code extension for three development reviews. Code0 initiall
 |---|---|---|---|---|
 | 1 | Read-only review of expense creation | Traced `ExpenseForm.jsx` through `api.js`, Express routes and controller, the Mongoose model, and API tests. It pointed out missing validation test cases and a potential safeguard to review for Mongoose update validation. | Checked the referenced files and ran the API suite: all 13 tests passed after I corrected invalid test fixture titles. This does not claim to resolve Code0's review notes. | No production code changes were made from this review. The findings identify follow-up work; they do not establish that the noted risks are bugs. |
 | 2 | Setup documentation cross-check | Compared the README instructions with package scripts and the server environment template; it found no concrete mismatch. | Checked the scripts and `.env.example`; optional `PORT` and `CLIENT_ORIGIN` values use the documented defaults. | No changes were needed from this review. |
-| 3 | CI workflow review | Reviewed the workflow against both package manifests and lockfiles. It suggested making each command's working directory explicit and raised a concern about the API test target. | Made working directories explicit and ran the server suite from `server/` (13/13 passed). The local client build remains blocked by Windows Application Control; the GitHub Actions build passed. | CI installs both lockfiles, runs the available server test script, and builds the React client. There is no client test script, so CI does not claim to run frontend tests. The first GitHub Actions run passed. |
+| 3 | CI workflow review | Reviewed the initial workflow against both package manifests and lockfiles. It suggested making each command's working directory explicit and raised a concern about the API test target. | Made working directories explicit and ran the server suite from `server/` (13/13 passed). The local client build remains blocked by Windows Application Control; the GitHub Actions build passed. | The initial CI ran server tests and a client build. I later added a Playwright browser smoke test that renders the dashboard and captures the screenshot using mocked API data. |
 
 Code0 suggestions were treated as review input and checked against the files and commands before use.

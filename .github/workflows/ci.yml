@@ -37,3 +37,19 @@ jobs:
       - name: Build React client
         working-directory: client
         run: npm run build
+
+      - name: Install Chromium for browser smoke test
+        working-directory: client
+        run: npx playwright install --with-deps chromium
+
+      - name: Render dashboard and capture screenshot
+        working-directory: client
+        run: npm run test:e2e
+
+      - name: Upload dashboard screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expense-tracker-dashboard
+          path: screenshots/expense-tracker-dashboard.png
+          if-no-files-found: ignore

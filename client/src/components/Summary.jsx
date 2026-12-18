@@ -1,4 +1,4 @@
-const fmt = (n) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+const fmt = (n) => `INR ${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
 export default function Summary({ summary }) {
   if (!summary) return null;
